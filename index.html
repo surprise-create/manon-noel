@@ -82,7 +82,20 @@ var items=[
 ["👗","L’élégance, ce n’est pas seulement les vêtements : c’est aussi ta façon de sourire à tout le monde."],
 ["🤗","Merci d’être celle qui met de la chaleur partout où elle installe sa table."]
 ];
-var last=-1,n=0,bag=[];
+var last=-1,n=0,seen=[];
+try{var sv=JSON.parse(localStorage.getItem("manon-seen")||"[]");if(Array.isArray(sv)){seen=sv.filter(function(x){return typeof x==="number"&&x>=0&&x<items.length;});}}catch(e){seen=[];}
+function saveSeen(){try{localStorage.setItem("manon-seen",JSON.stringify(seen));}catch(e){}}
+function pick(){
+var rest=[];
+for(var k=0;k<items.length;k++){if(seen.indexOf(k)<0){rest.push(k);}}
+if(!rest.length){
+seen=[];
+for(var m=0;m<items.length;m++){if(m!==last){rest.push(m);}}
+}
+var i=rest[Math.floor(Math.random()*rest.length)];
+seen.push(i);saveSeen();
+return i;
+}
 var btn=document.getElementById("btn"),msg=document.getElementById("msg"),em=document.getElementById("emoji"),card=document.getElementById("card");
 var sets=[
 ["🍬","🍭","🍫","🧁","🍩","🍪","🍰"],
@@ -94,7 +107,6 @@ var sets=[
 var cn=Math.floor(Math.random()*sets.length);
 function confetti(){
 var s=sets[cn++%sets.length];
-var old=["🍬","🍭","❄️","💖","🎁","✨"];
 for(var i=0;i<18;i++){
 var e=document.createElement("span");
 e.className="fall";
@@ -107,13 +119,7 @@ setTimeout(function(x){return function(){x.remove();};}(e),4200);
 }
 }
 btn.addEventListener("click",function(){
-var i;
-if(!bag.length){
-for(var k=0;k<items.length;k++){bag.push(k);}
-for(var j=bag.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1));var t=bag[j];bag[j]=bag[r];bag[r]=t;}
-if(bag[bag.length-1]===last){bag.unshift(bag.pop());}
-}
-i=bag.pop();
+var i=pick();
 last=i;n++;
 em.textContent=items[i][0];
 msg.textContent=items[i][1];
