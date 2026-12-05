@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pour Manon 🎁</title>
+<style>
+:root{--bg:#fff0f5;--card:#ffffff;--text:#4a1d3a;--muted:#8a5a77;--accent:#e0457b;--accent2:#ffb3cf;--shadow:rgba(224,69,123,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1423;--card:#3b1c31;--text:#ffe6f0;--muted:#e5a9c4;--accent:#ff6fa3;--accent2:#7a2c53;--shadow:rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#2a1423;--card:#3b1c31;--text:#ffe6f0;--muted:#e5a9c4;--accent:#ff6fa3;--accent2:#7a2c53;--shadow:rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;overflow-x:hidden}
+main{width:100%;max-width:440px}
+h1{font-size:2rem;margin:.2em 0;color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 22px;font-style:italic}
+.card{background:var(--card);border-radius:24px;padding:28px 22px;box-shadow:0 10px 30px var(--shadow);border:2px dashed var(--accent2);min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.emoji{font-size:2.6rem}
+#msg{font-size:1.25rem;line-height:1.5;margin:0}
+button{margin-top:22px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:15px 30px;font-size:1.05rem;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px var(--shadow)}
+button:active{transform:scale(.96)}
+.foot{margin-top:26px;font-size:.85rem;color:var(--muted)}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+.fall{position:fixed;top:-40px;font-size:1.6rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#gift{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;transition:opacity .6s ease,transform .6s ease}
+#gift.open{opacity:0;transform:scale(1.15);pointer-events:none}
+#gift .box{font-size:6rem;animation:bounce 1.4s ease-in-out infinite}
+#gift p{margin:0;font-size:1.3rem;color:var(--text);max-width:320px;line-height:1.4}
+#gift small{color:var(--muted);font-style:italic}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(4deg)}}
+.sub{margin-bottom:22px}
+</style>
+</head>
+<body>
+<div id="gift">
+<div class="box">🎁</div>
+<p>Manon, un cadeau t’attend…</p>
+<small>De la part de ton Secret Santa</small>
+<button id="open" type="button">🎀 Ouvrir mon cadeau</button>
+</div>
+<main>
+<h1>Pour Manon 🎄</h1>
+<p class="sub">Un petit cadeau de ton Secret Santa</p>
+<div class="card" id="card">
+<div class="emoji" id="emoji">🎁</div>
+<p id="msg">Appuie sur le bouton pour découvrir ton message du jour…</p>
+</div>
+<button id="btn" type="button">✨ Ton message du jour</button>
+<p class="foot">Plein de douceurs, comme toi 🍬</p>
+</main>
+<script>
+var items=[
+["🌟","Manon, ta positivité illumine tout le bureau, même les lundis matin."],
+["🍬","Tu es la douceur de l’équipe : bien plus agréable qu’un sachet de bonbons."],
+["💖","Ta bienveillance se remarque, et elle fait du bien à tout le monde autour de toi."],
+["👰","Future mariée, tu rayonnes déjà. Le grand jour sera magique."],
+["✨","Ton sourire est contagieux, et ça, c’est un vrai super-pouvoir."],
+["🌈","Tu vois toujours le bon côté des choses, et ça change l’ambiance d’une journée."],
+["🕊️","Ta gentillesse est rare et précieuse. Ne la sous-estime jamais."],
+["🍫","Comme le bon chocolat, tu rends chaque moment un peu meilleur."],
+["💫","Tout ce que tu touches devient plus beau grâce à ton imagination."],
+["🍪","Tu as le don de faire se sentir bien ceux qui t’entourent."],
+["🌸","Tu as le droit d’être fière de toi : tu fais un travail formidable."],
+["🎄","Joyeux Noël Manon ! Que cette fin d’année soit pleine de douceur et de joie."],
+["🧠","Ton énergie positive est inspirante, ne change rien."],
+["❤️","Quelqu’un pense à toi en ce moment, avec le sourire. C’est le Secret Santa !"],
+["👼","Les petits anges tapent sur les vitres pour te dire qu’ils t’adorent. Ou pour tester la vitre. Les deux, probablement."],
+["🍬","900 enfants, c’est 900 sourires à préparer. Avec toi, ils sont entre de bonnes mains."],
+["🎨","Le placard est trop petit pour ton imagination, alors tu as pris ta table et tu es partie."],
+["🍩","Ta joie de vivre est le meilleur ingrédient de l’équipe."],
+["🧁","Le secret d’une belle équipe : une collègue comme toi, avec un petit supplément de douceur."],
+["🎶","Tu mets de la musique dans le quotidien, même sans radio."],
+["🌷","Ton mariage sera à ton image : chaleureux, joyeux et plein de créativité."],
+["🎈","900 enfants vont profiter de ton travail sans savoir que c’est grâce à toi. Mais nous, on le sait !"],
+["🎉","Tu sais transformer un simple après-midi en moment magique pour les enfants du périscolaire."],
+["💛","Ta bienveillance rassure les petits timides et motive les grands fatigués."],
+["🎼","Responsable de périscolaire, c’est un peu être chef d’orchestre, infirmière, arbitre et magicienne, le tout avant 18h30."],
+["🗣","Ton vrai métier : traductrice officielle de « il m’a regardé bizarre » en vrai problème à régler."],
+["👗","L’élégance, ce n’est pas seulement les vêtements : c’est aussi ta façon de sourire à tout le monde."],
+["🤗","Merci d’être celle qui met de la chaleur partout où elle installe sa table."]
+];
+var last=-1,n=0,bag=[];
+var btn=document.getElementById("btn"),msg=document.getElementById("msg"),em=document.getElementById("emoji"),card=document.getElementById("card");
+var sets=[
+["🍬","🍭","🍫","🧁","🍩","🍪","🍰"],
+["❄","🎄","🎅","🎁","⭐","🔔"],
+["🎨","🎈","🧸","🌈","🪁","🎠"],
+["👗","👠","💄","💎","🌸","✨"],
+["💖","💕","💗","🌷","🌸","🦋"]
+];
+var cn=Math.floor(Math.random()*sets.length);
+function confetti(){
+var s=sets[cn++%sets.length];
+var old=["🍬","🍭","❄️","💖","🎁","✨"];
+for(var i=0;i<18;i++){
+var e=document.createElement("span");
+e.className="fall";
+e.textContent=s[Math.floor(Math.random()*s.length)];
+e.style.fontSize=(1.2+Math.random()*1.5)+"rem";
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(2+Math.random()*2)+"s";
+document.body.appendChild(e);
+setTimeout(function(x){return function(){x.remove();};}(e),4200);
+}
+}
+btn.addEventListener("click",function(){
+var i;
+if(!bag.length){
+for(var k=0;k<items.length;k++){bag.push(k);}
+for(var j=bag.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1));var t=bag[j];bag[j]=bag[r];bag[r]=t;}
+if(bag[bag.length-1]===last){bag.unshift(bag.pop());}
+}
+i=bag.pop();
+last=i;n++;
+em.textContent=items[i][0];
+msg.textContent=items[i][1];
+card.classList.remove("pop");
+void card.offsetWidth;
+card.classList.add("pop");
+btn.textContent="🍬 Encore un message !";
+confetti();
+});
+var gift=document.getElementById("gift");
+document.getElementById("open").addEventListener("click",function(){
+gift.classList.add("open");
+confetti();
+setTimeout(function(){gift.style.display="none";},700);
+});
+</script>
+</body>
+</html>
