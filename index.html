@@ -106,8 +106,20 @@ var items=[
 ["🤗","Merci d’être celle qui met de la chaleur partout où elle installe sa table."]
 ];
 var last=-1,n=0,seen=[];
-try{var sv=JSON.parse(localStorage.getItem("manon-seen")||"[]");if(Array.isArray(sv)){seen=sv.filter(function(x){return typeof x==="number"&&x>=0&&x<items.length;});}}catch(e){seen=[];}
-function saveSeen(){try{localStorage.setItem("manon-seen",JSON.stringify(seen));}catch(e){}}
+function loadSeen(){
+var raw=null;
+try{raw=localStorage.getItem("manon-seen");}catch(e){}
+if(!raw){try{raw=sessionStorage.getItem("manon-seen");}catch(e){}}
+if(!raw){try{if(window.name.indexOf("manon-seen:")===0){raw=window.name.slice(11);}}catch(e){}}
+try{var sv=JSON.parse(raw||"[]");if(Array.isArray(sv)){seen=sv.filter(function(x,idx){return typeof x==="number"&&x>=0&&x<items.length&&sv.indexOf(x)===idx;});}}catch(e){seen=[];}
+}
+function saveSeen(){
+var j=JSON.stringify(seen);
+try{localStorage.setItem("manon-seen",j);}catch(e){}
+try{sessionStorage.setItem("manon-seen",j);}catch(e){}
+try{window.name="manon-seen:"+j;}catch(e){}
+}
+loadSeen();
 function pick(){
 var rest=[];
 for(var k=0;k<items.length;k++){if(seen.indexOf(k)<0){rest.push(k);}}
